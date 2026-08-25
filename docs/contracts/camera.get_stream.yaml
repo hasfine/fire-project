@@ -1,0 +1,15 @@
+name: camera.get_stream
+description: 按 camera_id 取播放地址/deep-link。仅接受 camera.lookup 返回的 camera_id。
+risk_level: L0
+input:
+  camera_id:
+    type: string
+    required: true
+    example: "CAM-S-201"
+output:
+  camera_id: string
+  play_url: string
+  play_type:
+    type: enum
+    values: ["iframe", "hls"]
+  expire_ts: datetime

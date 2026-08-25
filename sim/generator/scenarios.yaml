@@ -1,0 +1,86 @@
+# 数据发生器剧本配置（方案 §3A.5 的机器可读版）
+# 原则：数据有剧本（每条考题有标准答案）、数据要脏（故意制造缺失/乱序）
+
+time_scale: 1            # 1=实时；60=回填模式加速（1小时模拟60小时）
+
+# "数据要脏"参数：防止虚拟数据太干净，掩盖 Agent 的空值/断档处理缺陷
+dirty:
+  drop_rate: 0.01          # 1% 的遥测点故意丢弃
+  out_of_order_rate: 0.01  # 1% 的遥测点故意延迟一个周期上报（乱序）
+
+heartbeat_interval_s: 30   # S6 剧本的对照基准：不在 offline_devices 里的设备都按此心跳
+
+# 遥测指标剖面：正弦基线 + 随机抖动，模拟真实传感器的日常波动
+metric_profiles:
+  smoke:                   # 烟感：烟雾浓度（ obscuration %/m 量级）
+    interval_s: 60
+    keys:
+      smoke_density: {base: 1.5, amplitude: 0.5, period_s: 3600, jitter: 0.3}
+  temperature:             # 温感：环境温度
+    interval_s: 60
+    keys:
+      temperature: {base: 26.0, amplitude: 3.0, period_s: 86400, jitter: 0.5}
+  gas:                     # 燃气探测器：可燃气体浓度 %LEL
+    interval_s: 60
+    keys:
+      gas_lel: {base: 2.0, amplitude: 1.0, period_s: 7200, jitter: 0.5}
+  elec:                    # 电气火灾探测器：剩余电流 + 温度
+    interval_s: 60
+    keys:
+      residual_current: {base: 12.0, amplitude: 4.0, period_s: 3600, jitter: 1.5}
+      temperature: {base: 38.0, amplitude: 5.0, period_s: 43200, jitter: 1.0}
+  water_level:             # 水箱水位 %
+    interval_s: 60
+    keys:
+      water_level: {base: 82.0, amplitude: 3.0, period_s: 86400, jitter: 0.8}
+  pressure:                # 管网水压 MPa
+    interval_s: 60
+    keys:
+      pressure: {base: 0.35, amplitude: 0.03, period_s: 3600, jitter: 0.01}
+  pump:                    # 消防泵状态：1=正常待机
+    interval_s: 300
+    keys:
+      pump_status: {base: 1.0, amplitude: 0.0, period_s: 86400, jitter: 0.0}
+  manual:                  # 手报：只有心跳，无周期遥测
+    interval_s: 0
+    keys: {}
+
+# S6 剧本：这些设备停止心跳与遥测 → 离线
+offline_devices:
+  - MANUAL-3-201
+  - TEMP-3-102
+
+# 告警剧本：schedule 支持 daily（每天 HH:MM）/ weekly（每周第 N 天 HH:MM）
+# history_occurrences 用于回填近 30 天历史告警（S2 误报多发点位）
+alarms:
+  - id: S2
+    device: SMOKE-3-508          # 3号楼5F 烟感：误报多发点位
+    alarm_type: 火警
+    schedule: {kind: daily, at: "09:30"}
+    clear_after_min: 45
+    verdict: 误报
+    history_occurrences: 3       # 回填后满足"近30天第4次报警"
+  - id: S3
+    device: SMOKE-3-301          # 每日火警演练剧本（对应 PDF 场景三 22:14）
+    alarm_type: 火警
+    schedule: {kind: daily, at: "22:14"}
+    clear_after_min: 30
+    verdict: 误报
+    history_occurrences: 6
+  - id: S5
+    device: ELE-S-01             # 食堂配电箱温度超限（每周三）
+    alarm_type: 故障
+    schedule: {kind: weekly, weekday: 3, at: "14:00"}
+    clear_after_min: 120
+    verdict: 已处理
+    history_occurrences: 4
+
+# S4 剧本：水箱水位缓降事件（每周一 08:00 起，6 小时从 85% 降到 40%）
+level_events:
+  - id: S4
+    device: WATER-L-01
+    key: water_level
+    schedule: {kind: weekly, weekday: 1, at: "08:00"}
+    from_value: 85.0
+    to_value: 40.0
+    duration_h: 6

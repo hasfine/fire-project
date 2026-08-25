@@ -1,0 +1,31 @@
+name: device.query_status
+description: 查询联网设备在线状态或离线清单。
+risk_level: L0
+input:
+  building:
+    type: string
+    required: false
+    example: "3号楼"
+  only_offline:
+    type: boolean
+    default: false
+  device_type:
+    type: string
+    required: false
+    example: "烟感"
+  limit:
+    type: integer
+    default: 50
+    max: 500
+output:
+  total: integer
+  online_count: integer
+  offline_count: integer
+  items:
+    type: array
+    item:
+      device_id: string
+      name: string
+      building: string
+      online: boolean
+      last_heartbeat_ts: datetime

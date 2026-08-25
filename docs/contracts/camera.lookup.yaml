@@ -1,0 +1,17 @@
+name: camera.lookup
+description: 用自然语言位置描述检索摄像头点位。返回候选列表；多于1个候选时必须向用户澄清，禁止替用户猜。
+risk_level: L0
+input:
+  place_desc:
+    type: string
+    required: true
+    example: "3号食堂后厨"
+output:
+  candidates:
+    type: array
+    item:
+      camera_id: string
+      name: string
+      location: string
+      direction: string
+      online: boolean

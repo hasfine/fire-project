@@ -1,0 +1,57 @@
+# 虚拟场景设备清单（方案 §3A.3 的机器可读版）
+# 试点单位：华中大学 —— 3号楼（办公）/ 3号食堂 / 水泵房
+unit:
+  unit_id: UNIT-DEMO-001
+  unit_name: 华中大学
+  address: 示范市科创路 3 号
+
+# profile 对应 scenarios.yaml 的 metric_profiles
+devices:
+  # ---- 3号楼：烟感 ×8（SMOKE-3-508 是 S2 误报多发点位）----
+  - {name: SMOKE-3-101, profile: smoke, label: 烟感-3号楼1F大厅, building: 3号楼, floor: 1F, location: 大厅}
+  - {name: SMOKE-3-201, profile: smoke, label: 烟感-3号楼2F走廊, building: 3号楼, floor: 2F, location: 走廊}
+  - {name: SMOKE-3-301, profile: smoke, label: 烟感-3号楼3F走廊, building: 3号楼, floor: 3F, location: 走廊}
+  - {name: SMOKE-3-401, profile: smoke, label: 烟感-3号楼4F走廊, building: 3号楼, floor: 4F, location: 走廊}
+  - {name: SMOKE-3-501, profile: smoke, label: 烟感-3号楼5F东, building: 3号楼, floor: 5F, location: 东侧办公区}
+  - {name: SMOKE-3-502, profile: smoke, label: 烟感-3号楼5F西, building: 3号楼, floor: 5F, location: 西侧办公区}
+  - {name: SMOKE-3-508, profile: smoke, label: 烟感-3号楼5F配电间外, building: 3号楼, floor: 5F, location: 配电间外}
+  - {name: SMOKE-3-PD1, profile: smoke, label: 烟感-3号楼配电间, building: 3号楼, floor: 1F, location: 配电间}
+  # ---- 3号楼：温感 ×2（TEMP-3-102 为 S6 离线设备）----
+  - {name: TEMP-3-101, profile: temperature, label: 温感-3号楼机房, building: 3号楼, floor: 1F, location: 机房}
+  - {name: TEMP-3-102, profile: temperature, label: 温感-3号楼档案室, building: 3号楼, floor: 2F, location: 档案室}
+  # ---- 3号楼：电气火灾探测器 ×4 ----
+  - {name: ELE-3-01, profile: elec, label: 电气-3号楼1F配电箱, building: 3号楼, floor: 1F, location: 配电间}
+  - {name: ELE-3-02, profile: elec, label: 电气-3号楼2F配电箱, building: 3号楼, floor: 2F, location: 弱电间}
+  - {name: ELE-3-03, profile: elec, label: 电气-3号楼3F配电箱, building: 3号楼, floor: 3F, location: 弱电间}
+  - {name: ELE-3-04, profile: elec, label: 电气-3号楼5F配电箱, building: 3号楼, floor: 5F, location: 配电间}
+  # ---- 3号楼：手动报警按钮 ×2（MANUAL-3-201 为 S6 离线设备）----
+  - {name: MANUAL-3-101, profile: manual, label: 手报-3号楼1F出入口, building: 3号楼, floor: 1F, location: 出入口}
+  - {name: MANUAL-3-201, profile: manual, label: 手报-3号楼2F楼梯口, building: 3号楼, floor: 2F, location: 楼梯口}
+  # ---- 3号食堂：烟感 ×4 / 燃气 ×2 / 电气 ×2（ELE-S-01 为 S5 温度超限点位）----
+  - {name: SMOKE-S-01, profile: smoke, label: 烟感-食堂后厨, building: 3号食堂, floor: 1F, location: 后厨}
+  - {name: SMOKE-S-02, profile: smoke, label: 烟感-食堂餐厅, building: 3号食堂, floor: 1F, location: 餐厅}
+  - {name: SMOKE-S-03, profile: smoke, label: 烟感-食堂仓库, building: 3号食堂, floor: 1F, location: 仓库}
+  - {name: SMOKE-S-04, profile: smoke, label: 烟感-食堂走廊, building: 3号食堂, floor: 1F, location: 操作间走廊}
+  - {name: GAS-S-01, profile: gas, label: 燃气-食堂后厨灶台, building: 3号食堂, floor: 1F, location: 后厨灶台}
+  - {name: GAS-S-02, profile: gas, label: 燃气-食堂燃气间, building: 3号食堂, floor: 1F, location: 燃气间}
+  - {name: ELE-S-01, profile: elec, label: 电气-食堂配电箱, building: 3号食堂, floor: 1F, location: 配电箱}
+  - {name: ELE-S-02, profile: elec, label: 电气-食堂冷库, building: 3号食堂, floor: 1F, location: 冷库}
+  # ---- 水泵房：水位 ×1 / 水压 ×2 / 泵 ×2 ----
+  - {name: WATER-L-01, profile: water_level, label: 水位-消防水箱, building: 水泵房, floor: 1F, location: 消防水箱}
+  - {name: WATER-P-01, profile: pressure, label: 水压-喷淋管网, building: 水泵房, floor: 1F, location: 喷淋管网}
+  - {name: WATER-P-02, profile: pressure, label: 水压-消火栓管网, building: 水泵房, floor: 1F, location: 消火栓管网}
+  - {name: PUMP-01, profile: pump, label: 消防泵-1号, building: 水泵房, floor: 1F, location: 泵组}
+  - {name: PUMP-02, profile: pump, label: 消防泵-2号, building: 水泵房, floor: 1F, location: 泵组}
+  # ---- 1号楼 / 2号楼：新增设备（与群台账"总设备台账"同步）----
+  - {name: SMOKE-1-201, profile: smoke, label: 烟感-1号楼2F走廊, building: 1号楼, floor: 2F, location: 走廊}
+  - {name: TEMP-2-101, profile: temperature, label: 温感-2号楼机房, building: 2号楼, floor: 1F, location: 机房}
+
+# 摄像头档案（CAM-3-301 为 S8 离线点位：不推流）
+cameras:
+  - {camera_id: CAM-3-101, std_name: 3号楼-1F-大厅, online: true,  stream: cam_3_101}
+  - {camera_id: CAM-3-301, std_name: 3号楼-3F-走廊, online: false, stream: null}
+  - {camera_id: CAM-S-201, std_name: 3号食堂-后厨-南门, online: true,  stream: cam_s_201}
+  - {camera_id: CAM-S-202, std_name: 3号食堂-后厨-北门, online: true,  stream: cam_s_202}
+  - {camera_id: CAM-S-203, std_name: 3号食堂-餐厅, online: true,  stream: cam_s_203}
+  - {camera_id: CAM-S-204, std_name: 3号食堂-操作间走廊, online: true,  stream: cam_s_204}
+  - {camera_id: CAM-P-001, std_name: 水泵房-泵组, online: true,  stream: cam_p_001}

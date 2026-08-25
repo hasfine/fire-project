@@ -1,0 +1,29 @@
+name: unit.query
+description: 查询联网单位档案与消防安全责任人/管理人联系方式（按角色脱敏）。
+risk_level: L0
+input:
+  unit_name:
+    type: string
+    required: false
+    example: "示范科创园"
+  building:
+    type: string
+    required: false
+    example: "3号楼"
+output:
+  items:
+    type: array
+    item:
+      unit_id: string
+      unit_name: string
+      address: string
+      fire_owner:
+        type: object
+        fields:
+          name: string
+          phone: string
+      fire_manager:
+        type: object
+        fields:
+          name: string
+          phone: string

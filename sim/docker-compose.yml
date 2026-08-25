@@ -1,0 +1,67 @@
+# 虚拟消防物联网一体化编排（方案 §3A.2）
+# 版本号一律锁定在 sim/.env，不用 latest（防止 TB 表结构随版本漂移踩坑）
+name: fire-iot-sim
+
+services:
+  # ThingsBoard CE 单体版（内置 PostgreSQL）：设备台账 / 遥测 / 告警的载体
+  tb:
+    image: thingsboard/tb-postgres:${TB_VERSION:-3.7.0}
+    restart: unless-stopped
+    ports:
+      - "8080:9090"
+      - "1883:1883"
+    environment:
+      TB_QUEUE_TYPE: in-memory
+      JAVA_OPTS: "-Xms512m -Xmx1536m"
+    volumes:
+      - tb-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:9090/login || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+
+  # 虚拟摄像头流分发：RTSP 收流（8554），HLS 供浏览器播放（8888），API（9997）
+  mediamtx:
+    image: bluenviron/mediamtx:${MEDIAMTX_VERSION:-1.6.0}
+    restart: unless-stopped
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "9997:9997"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+
+  # ffmpeg 循环推 6 路视频到 MediaMTX；缺素材时自动降级为测试图卡+时间戳（假设 A4 兜底）
+  stream-pusher:
+    build: ./streams
+    restart: unless-stopped
+    depends_on:
+      - mediamtx
+    volumes:
+      - ./videos:/videos:ro
+    environment:
+      MTX_HOST: mediamtx
+
+  # 数据发生器：按 scenarios.yaml 剧本产生遥测/心跳/告警；等 TB 健康后启动
+  simulator:
+    build: ./generator
+    restart: unless-stopped
+    depends_on:
+      tb:
+        condition: service_healthy
+    environment:
+      TB_HOST: tb
+      TB_MQTT_PORT: "1883"
+      TB_URL: http://tb:9090
+      TB_USERNAME: ${TB_USERNAME:-tenant@thingsboard.org}
+      TB_PASSWORD: ${TB_PASSWORD:-tenant}
+      SIM_TIME_SCALE: ${SIM_TIME_SCALE:-1}
+      SIM_RUNTIME: /runtime
+    volumes:
+      - ./.runtime:/runtime
+      - ./seed:/seed:ro
+
+volumes:
+  tb-data:

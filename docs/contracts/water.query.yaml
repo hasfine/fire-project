@@ -1,0 +1,29 @@
+name: water.query
+description: 查询消防水系统水位/水压/泵状态实时值，可带近24小时趋势。
+risk_level: L0
+input:
+  building:
+    type: string
+    required: true
+    example: "3号楼"
+  metric:
+    type: enum
+    required: true
+    values: ["water_level", "pressure", "pump_status"]
+  with_trend_24h:
+    type: boolean
+    default: false
+output:
+  current:
+    type: array
+    item:
+      sensor_id: string
+      location: string
+      value: number
+      unit: string
+      ts: datetime
+  trend:
+    type: array
+    item:
+      ts: datetime
+      value: number

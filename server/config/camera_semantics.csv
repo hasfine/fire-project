@@ -1,0 +1,8 @@
+camera_id,std_name,aliases,building,floor,zone,direction,online,play_url,play_type
+CAM-3-101,3号楼-1F-大厅,大厅/三号楼大堂,3号楼,1F,大厅,朝北覆盖出入口,true,http://localhost:8888/cam_3_101/index.m3u8,hls
+CAM-3-301,3号楼-3F-走廊,三楼走廊/三层楼道,3号楼,3F,走廊,东西向覆盖全层,false,,hls
+CAM-S-201,3号食堂-后厨-南门,食堂后厨/三号食堂操作间/后厨南门,3号食堂,1F,后厨区,朝南覆盖后厨出入口,true,http://localhost:8888/cam_s_201/index.m3u8,hls
+CAM-S-202,3号食堂-后厨-北门,食堂后厨北门/后厨北头,3号食堂,1F,后厨区,朝北覆盖灶台北侧,true,http://localhost:8888/cam_s_202/index.m3u8,hls
+CAM-S-203,3号食堂-餐厅,食堂大厅/就餐区,3号食堂,1F,餐厅,全覆盖餐厅,true,http://localhost:8888/cam_s_203/index.m3u8,hls
+CAM-S-204,3号食堂-操作间走廊,操作间走道/备餐间走廊,3号食堂,1F,操作间,东西向覆盖走廊,true,http://localhost:8888/cam_s_204/index.m3u8,hls
+CAM-P-001,水泵房-泵组,泵房/消防水泵,水泵房,1F,泵房,覆盖泵组与水箱,true,http://localhost:8888/cam_p_001/index.m3u8,hls

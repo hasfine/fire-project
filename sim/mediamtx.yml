@@ -1,0 +1,9 @@
+api: yes
+apiAddress: :9997
+rtspAddress: :8554
+hls: yes
+hlsAddress: :8888
+hlsAlwaysRemux: yes
+webrtc: no
+paths:
+  all_others:

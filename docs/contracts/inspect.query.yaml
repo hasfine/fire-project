@@ -1,0 +1,38 @@
+name: inspect.query
+description: 查询巡检记录与计划完成度。
+risk_level: L0
+input:
+  time_range:
+    type: string
+    required: true
+    example: "2026-08-03~2026-08-10"
+  building:
+    type: string
+    required: false
+    example: "3号楼"
+  result:
+    type: enum
+    values: ["正常", "异常", "未检"]
+  summary_only:
+    type: boolean
+    default: false
+  limit:
+    type: integer
+    default: 50
+    max: 500
+output:
+  completion:
+    type: object
+    fields:
+      planned: integer
+      finished: integer
+      rate: number
+  items:
+    type: array
+    item:
+      record_id: string
+      building: string
+      inspector: string
+      planned_ts: datetime
+      finished_ts: datetime
+      result: string

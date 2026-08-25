@@ -1,0 +1,12 @@
+# 运行时产物与密钥
+.env
+sim/.runtime/
+**/__pycache__/
+.pytest_cache/
+
+# 视频素材（体积大，自行下载放入）
+sim/videos/*.mp4
+
+# 前端（W2 起用）
+node_modules/
+web/dist/

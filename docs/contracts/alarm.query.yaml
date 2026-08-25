@@ -1,0 +1,33 @@
+name: alarm.query
+description: 按条件查询火灾报警/警情记录。时间范围必填；楼栋、报警类型、处理状态可选。
+risk_level: L0
+input:
+  time_range:
+    type: string
+    required: true
+    example: "2026-08-03~2026-08-10"
+  building:
+    type: string
+    required: false
+    example: "3号楼"
+  alarm_type:
+    type: enum
+    values: ["火警", "故障", "监管", "屏蔽"]
+  status:
+    type: enum
+    values: ["未处理", "处理中", "已处理", "误报"]
+  limit:
+    type: integer
+    default: 50
+    max: 500
+output:
+  total: integer
+  items:
+    type: array
+    item:
+      alarm_id: string
+      ts: datetime
+      building: string
+      device: string
+      alarm_type: string
+      status: string
